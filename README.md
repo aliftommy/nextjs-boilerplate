@@ -25,7 +25,7 @@ Kalau HP tidak bisa membuka alamat `npm run preview`, Windows mungkin menanyakan
 
 ```
 app/                     halaman (satu folder per alamat)
-  layout.js              kerangka semua halaman: font, header, footer, skrip bahasa di <head>
+  layout.js              kerangka semua halaman: font, header, footer, tombol chat, skrip bahasa di <head>
   globals.css            semua gaya (warna & ukuran diatur di :root paling atas)
   page.js                Beranda
   menu/ lokasi/ kemitraan/ karir/   halaman lain (judul tab & deskripsi Google ada di page.js-nya)
@@ -33,6 +33,7 @@ app/                     halaman (satu folder per alamat)
   sitemap.js, robots.js  sitemap.xml & robots.txt untuk Google
 components/
   Header.js, Footer.js   header & footer bersama
+  ChatFab.js             tombol chat melayang (kanan bawah) ke WhatsApp pemesanan
   ui.js                  menu ponsel, pop-up "Mau pesan lewat mana?", pop-up "Pilih toko"
   lang.js                dua bahasa (Indonesia / English)
   reveal.js              efek muncul saat di-scroll
@@ -45,8 +46,8 @@ lib/logo.js              garis logo (dilacak dari foto Logo Profil) untuk logo y
 lib/meta.js              pratinjau link (og:image) & alamat situs
 public/img/              semua gambar (alamatnya /img/...)
 public/.htaccess, public/_headers   pengaturan keamanan & cache untuk hosting (lihat bagian Hosting)
-fonts/                   Alte Haas Grotesk
-scripts/                 skrip pendukung build & preview
+fonts/                   Alte Haas Grotesk, Warung Kopi (bold)
+scripts/                 skrip pendukung build & preview, pembuat gambar latar Big Order
 ```
 
 ## Mengubah harga, menu, atau daftar toko
@@ -57,9 +58,32 @@ Edit `data/informasi-website.json`, lalu simpan. Di mode `npm run dev`, perubaha
 
 ## Mengubah header atau footer
 
-Edit `components/Header.js` atau `components/Footer.js`. Hasilnya langsung berlaku di semua halaman, dan link halaman yang sedang dibuka otomatis ditandai.
+Bentuk header mengikuti `foto beranda/section1.jpg`: pita cokelat bergaris dengan logo menyala (ikut tergulir hilang), lalu bilah putih berisi slogan **#PaduUntukSemua** dan menu (tetap menempel di atas saat di-scroll). Di HP/tablet menu diganti tombol burger.
 
-Pilihan bahasa ID/EN di header sedang dimatikan. Untuk menampilkannya lagi, ubah `SHOW_LANG_IN_HEADER = false` menjadi `true` di `components/Header.js`. Pilihan bahasa tetap ada di menu ponsel dan footer.
+- **Slogan & isi menu header:** `bagian_di_semua_halaman.header` di `data/informasi-website.json` (`slogan`, `navigasi`; saat ini Beranda, Kemitraan, Lokasi, Karir, Menu). Menu ponsel memakai daftar yang sama; footer tetap memakai `situs.navigasi`.
+- **Tampilan:** `components/Header.js` dan bagian "Header" di `app/globals.css` (tinggi pita `--banner-h`, tinggi bilah `--bar-h`, warna `--kpr-brown`).
+- Link halaman yang sedang dibuka berwarna oranye-cokelat.
+
+Pilihan bahasa ID/EN ada di menu ponsel dan footer.
+
+## Font
+
+| Font | Dipakai untuk |
+|---|---|
+| **Warung Kopi** (`fonts/warung-kopi-bold.otf`) | khusus header (slogan, tulisan KOPI PADU RASA) dan judul besar Beranda section 1 (judul, badge paket, nomor telepon) |
+| **Nunito** (Google Fonts, diunduh saat build) | menu header, menu ponsel, teks kecil Beranda section 1 |
+| **Alte Haas Grotesk** | semua teks lain |
+
+## Beranda section 1 (Big Order)
+
+Layout: `foto beranda/section1.jpg`. Satu kartu berisi slider 3 slide (`components/home/HeroSlider.js`):
+
+1. **Big Order dan Katering Kopi**. Gambar latarnya (mobil, booth, kota, bukit) `public/img/beranda/big-order-*.webp` dipotong dari mockup dengan `node scripts/buat-gambar-big-order.mjs`. Judul, badge Padu GO! / Padu Prime / Padu Big, ajakan, dan nomor telepon adalah teks HTML dari `Hero slider` di JSON. Nomor **0881-0367-54178** membuka WhatsApp dengan pesan pembuka (`situs.pesan_pembuka_whatsapp.big_order`).
+2. Pesan Cepat (gambar poster; sisi kartu yang kosong diisi versi buram poster yang sama), 3. Seliter Padu.
+
+Semua nomor WhatsApp di situs (pemesanan, Big Order, karir, footer, tombol chat) memakai **0881-0367-54178**, kecuali kemitraan yang tetap memakai nomor khusus **0851 7704 9460**, diatur di `situs.kontak` dan `situs.pesan_pembuka_whatsapp` di JSON. Nomor di poster Pesan Cepat tercetak di gambarnya: sumber yang sudah diganti nomornya ada di `foto beranda/Fast order - nomor 0881.png`. Kalau nomor berubah lagi, gambar poster ini juga perlu dibuat ulang.
+
+Di layar lebar teks diletakkan di atas gambar seperti mockup; di HP teks disusun di atas gambar mobil & booth.
 
 ## Dua bahasa
 
@@ -72,8 +96,7 @@ Pilihan bahasa ID/EN di header sedang dimatikan. Untuk menampilkannya lagi, ubah
 
 | Bagian | File | Yang terjadi |
 |---|---|---|
-| Hero Beranda | `components/home/Hero.js` | Beranda dibuka langsung pertama kali per sesi: tirai krem dengan logo tergores, memudar begitu font & foto siap (paling lama ±2,2 detik). Kunjungan pertama per sesi: tulisan hero naik masuk berurutan, latar zoom keluar, stiker "ditempel" satu per satu dengan efek debu, label & badge muncul, panah tergambar. Setelah itu stiker "bernapas", awan bergeser, uap kopi naik, parallax mengikuti kursor. |
-| Slider promo | `components/home/PromoSlider.js` | Geser halus antar-slide (ScrollTo), ganti otomatis tiap 5 detik |
+| Section 1 Beranda | `components/home/HeroSlider.js` | Beranda dibuka langsung pertama kali per sesi: tirai krem dengan logo tergores, memudar begitu font & gambar siap (paling lama ±2,2 detik). Kunjungan pertama per sesi: logo neon di header berkedip menyala, kartu naik masuk, judul turun, badge paket muncul satu per satu, ajakan & nomor naik. Slider: geser halus antar-slide (ScrollTo), ganti otomatis tiap 5 detik, berhenti saat kursor di atasnya |
 | Muncul saat di-scroll | `components/reveal.js` | Elemen bertanda `data-reveal` naik & memudar masuk, bergantian; angka 30 berjalan dari 0 |
 | Menu ponsel | `components/ui.js` | Panel memudar, baris menu naik satu per satu (pop-up pesan online muncul & hilang langsung, tanpa animasi) |
 | Kategori menu | `components/menu/MenuPage.js` | Kategori yang sedang dibaca ditandai (ScrollTrigger), klik kategori menggulir halus |
@@ -106,7 +129,7 @@ Semua logo berasal dari `foto beranda/Logo Profil.jpg.jpeg`:
 | `public/img/apple-touch-icon.png` | ikon saat situs disimpan ke layar iPhone | foto, persegi |
 | `public/img/logo.webp`, `public/img/toko/logo-600.webp` & `-900.webp` | ujung jalan di Karir, kartu toko tanpa foto | foto utuh |
 | `lib/logo.js` | logo yang digores garis demi garis (tirai Beranda, hero Kemitraan) | garis logo yang dilacak dari foto |
-| `public/img/logo-mark-light.svg` (krem) | header, footer, menu ponsel; logo samar di Seliter Padu, kartu & ajakan Kemitraan | garis yang sama dengan `lib/logo.js`, tanpa latar |
+| `public/img/logo-mark-light.svg` (krem) | logo menyala di pita header, footer; logo samar di Seliter Padu, kartu & ajakan Kemitraan | garis yang sama dengan `lib/logo.js`, tanpa latar |
 | `public/img/logo-mark.svg` (cokelat) | logo samar di latar judul halaman | garis yang sama, tanpa latar |
 
 ## Hosting
@@ -135,4 +158,4 @@ Hasil build juga berisi `sitemap.xml` dan `robots.txt` (dibuat dari `app/sitemap
 
 - **Build di Windows:** `npm run build` otomatis menjalankan `scripts/perbaiki-export.mjs`. Skrip itu membetulkan nama file data prefetch yang salah ditulis Next.js 16 di Windows (tanpa skrip ini, perpindahan halaman memunculkan error 404 di konsol). Di Linux/macOS skrip ini tidak mengubah apa pun.
 - **Folder hasil:** folder `.next/` dan `out/` adalah hasil build, boleh dihapus kapan saja (matikan `npm run dev` dulu sebelum menghapus `.next/`).
-- **Font:** dua file Alte Haas Grotesk di `fonts/` masih format TTF (±141 KB per file). Mengubahnya ke WOFF2 (lalu mengganti nama file di `app/layout.js`) bisa menghemat ±170 KB pada kunjungan pertama.
+- **Font:** Warung Kopi masih format OTF (±39 KB). Mengubahnya ke WOFF2 (lalu mengganti nama file di `app/layout.js`) bisa menghemat sedikit ukuran unduhan.

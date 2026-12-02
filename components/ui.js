@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { APPS, COMMON, NAV, ORDER_APPS, POP, STORES, countOn, href, onApp } from '@/lib/data';
+import { APPS, COMMON, HEADER, HEADER_NAV, ORDER_APPS, POP, STORES, countOn, href, navCurrent, onApp } from '@/lib/data';
 import { gsap, motionOK } from '@/lib/gsap';
 import { IconBag, IconClose, IconGlobe, IconWa } from './icons';
 import { T, useLang } from './lang';
@@ -243,10 +243,7 @@ function Drawer({ state, onClose }) {
   return (
     <dialog ref={ref} className="drawer" id="drawer" aria-label="Menu">
       <div className="container drawer__bar">
-        <Link className="brand brand--wide" href={href(m.logo_link)}>
-          <img className="brand__mark" src="/img/logo-mark-light.svg" alt="" width="42" height="42" />
-          <span className="brand__word">Kopi Padu Rasa</span>
-        </Link>
+        <p className="slogan">{HEADER.slogan}</p>
         <button type="button" className="burger" autoFocus aria-label={t(m.tombol_tutup)} onClick={() => onClose()}>
           <span /><span /><span />
         </button>
@@ -254,15 +251,11 @@ function Drawer({ state, onClose }) {
       <div className="drawer__body">
         <nav aria-label={L('Navigasi utama', 'Main navigation')}>
           <ul className="drawer__nav">
-            {NAV.map((n) => {
-              const to = href(n.link);
-              return (
-                <li key={n.link}>
-                  <Link className="drawer__link" href={to}
-                    aria-current={to === pathname ? 'page' : to !== '/' && pathname.startsWith(to) ? 'true' : undefined}>{t(n)}</Link>
-                </li>
-              );
-            })}
+            {HEADER_NAV.map((n) => (
+              <li key={n.href}>
+                <Link className="drawer__link" href={n.href} aria-current={navCurrent(n.href, pathname)}>{t(n)}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <div className="container drawer__extra">

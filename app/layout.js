@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
-import { Open_Sans, Poppins } from 'next/font/google';
+import { Nunito } from 'next/font/google';
 import AppEffects from '@/components/AppEffects';
+import ChatFab from '@/components/ChatFab';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { LangProvider, T } from '@/components/lang';
@@ -16,8 +17,16 @@ const alte = localFont({
   variable: '--font-alte',
   display: 'swap',
 });
-const poppins = Poppins({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-poppins', display: 'swap' });
-const openSans = Open_Sans({ subsets: ['latin'], variable: '--font-open-sans', display: 'swap' });
+// Warung Kopi: only for the header (slogan, wordmark) and the big titles of Beranda section 1.
+const warungKopi = localFont({
+  src: '../fonts/warung-kopi-bold.otf',
+  weight: '700',
+  style: 'normal',
+  variable: '--font-warung',
+  display: 'swap',
+});
+// Nunito: header menu and the small text of Beranda section 1 (as in foto beranda/section1.jpg).
+const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap' });
 
 export const metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
@@ -42,7 +51,7 @@ setTimeout(function(){if(!c.contains('app-ready'))c.remove('motion-ok')},5000);
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${alte.variable} ${poppins.variable} ${openSans.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${alte.variable} ${warungKopi.variable} ${nunito.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
@@ -53,6 +62,7 @@ export default function RootLayout({ children }) {
             <Header />
             {children}
             <Footer />
+            <ChatFab />
             <AppEffects />
           </UIProvider>
         </LangProvider>

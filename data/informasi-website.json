@@ -14,14 +14,19 @@
       "negara": "Indonesia"
     },
     "kontak": {
-      "whatsapp_pemesanan": { "nomor": "0821-8717-165", "link": "https://wa.me/628218717165" },
+      "whatsapp_pemesanan": { "nomor": "0881-0367-54178", "link": "https://wa.me/62881036754178" },
+      "whatsapp_big_order": { "nomor": "0881-0367-54178", "link": "https://wa.me/62881036754178" },
       "whatsapp_kemitraan": { "nomor": "0851 7704 9460", "link": "https://wa.me/6285177049460" },
-      "whatsapp_karir": { "nomor": "0823 4614 5331", "link": "https://wa.me/6282346145331" }
+      "whatsapp_karir": { "nomor": "0881-0367-54178", "link": "https://wa.me/62881036754178" }
     },
     "pesan_pembuka_whatsapp": {
       "pemesanan": {
         "pesan": "Halo Kopi Padu Rasa, saya mau pesan.",
-        "link": "https://wa.me/628218717165?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+      },
+      "big_order": {
+        "pesan": "Halo Kopi Padu Rasa, saya mau pesan Big Order / katering kopi.",
+        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan%20Big%20Order%20%2F%20katering%20kopi."
       },
       "kemitraan": {
         "pesan": "Halo Kopi Padu Rasa, saya tertarik dengan program kemitraan.",
@@ -29,7 +34,7 @@
       },
       "karir": {
         "pesan": "Halo Kopi Padu Rasa, saya ingin melamar pekerjaan.",
-        "link": "https://wa.me/6282346145331?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20ingin%20melamar%20pekerjaan."
+        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20ingin%20melamar%20pekerjaan."
       }
     },
     "sosial_media": {
@@ -37,7 +42,7 @@
       "tiktok": { "akun": "@kopipadurasa", "link": "https://www.tiktok.com/@kopipadurasa" },
       "threads": { "akun": "@kopipadurasa", "link": "https://www.threads.com/@kopipadurasa" },
       "facebook": { "akun": "Kopi Padu Rasa", "link": "https://www.facebook.com/profile.php?id=61581414843097" },
-      "whatsapp": { "akun": "0821-8717-165", "link": "https://wa.me/628218717165" }
+      "whatsapp": { "akun": "0881-0367-54178", "link": "https://wa.me/62881036754178" }
     },
     "pesan_online": [
       {
@@ -57,8 +62,8 @@
       },
       {
         "aplikasi": "WhatsApp",
-        "cara": { "id": "Pesan langsung ke 0821-8717-165", "en": "Order directly via 0821-8717-165" },
-        "link": "https://wa.me/628218717165?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+        "cara": { "id": "Pesan langsung ke 0881-0367-54178", "en": "Order directly via 0881-0367-54178" },
+        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
       }
     ],
     "navigasi": [
@@ -76,7 +81,15 @@
   "bagian_di_semua_halaman": {
     "header": {
       "logo": { "teks": "Kopi Padu rasa", "link": "/" },
-      "tombol_menu": { "teks": "Menu", "link": "/menu" },
+      "slogan": "#PaduUntukSemua",
+      "navigasi": [
+        { "id": "Beranda", "en": "Home", "link": "/" },
+        { "id": "Kemitraan", "en": "Partnership", "link": "/kemitraan" },
+        { "id": "Lokasi", "en": "Locations", "link": "/lokasi" },
+        { "id": "Karir", "en": "Careers", "link": "/karir" },
+        { "id": "Menu", "en": "Menu", "link": "/menu" }
+      ],
+      "keterangan_navigasi": "Menu di bilah putih header, urut dari kiri. Menu ponsel memakai daftar yang sama. Footer tetap memakai situs.navigasi.",
       "pilihan_bahasa": ["Bahasa Indonesia", "English"],
       "tombol_menu_hp": { "id": "Buka menu", "en": "Open menu" }
     },
@@ -114,7 +127,7 @@
           { "nama": "TikTok", "label": "TikTok @kopipadurasa", "link": "https://www.tiktok.com/@kopipadurasa" },
           { "nama": "Facebook", "label": "Facebook", "link": "https://www.facebook.com/profile.php?id=61581414843097" },
           { "nama": "Threads", "label": "Threads @kopipadurasa", "link": "https://www.threads.com/@kopipadurasa" },
-          { "nama": "WhatsApp", "label": "WhatsApp 0821-8717-165", "link": "https://wa.me/628218717165" }
+          { "nama": "WhatsApp", "label": "WhatsApp 0881-0367-54178", "link": "https://wa.me/62881036754178" }
         ]
       },
       "hak_cipta": "© 2026 Kopi Padu Rasa",
@@ -137,30 +150,32 @@
         "id": "Kopi Padu Rasa · Kopi to Go di {jumlah_toko} Toko",
         "en": "Kopi Padu Rasa · Coffee to Go at {jumlah_toko} Stores"
       },
-      "deskripsi_google": "Kopi Padu Rasa: kopi to go yang buka 24 jam di {jumlah_toko} toko se-Sulawesi Selatan. Pesan lewat GoFood, GrabFood, ShopeeFood, atau WhatsApp 0821-8717-165.",
+      "deskripsi_google": "Kopi Padu Rasa: kopi to go yang buka 24 jam di {jumlah_toko} toko se-Sulawesi Selatan. Pesan lewat GoFood, GrabFood, ShopeeFood, atau WhatsApp 0881-0367-54178.",
       "judul_tersembunyi_untuk_google": "Kopi Padu Rasa",
       "bagian": [
         {
           "nama": "Hero slider",
-          "keterangan": "3 gambar berganti otomatis tiap 5 detik, bisa digeser, ada panah dan titik penanda. Teksnya ada di dalam gambar.",
+          "keterangan": "Section pertama Beranda (layout: foto beranda/section1.jpg). 3 slide dalam satu kartu, berganti otomatis tiap 5 detik, bisa digeser, ada panah dan titik penanda. Teks slide 1 diambil dari sini; teks slide 2 ada di dalam gambar.",
           "slide": [
             {
               "no": 1,
-              "judul": "Big Service KPR",
-              "isi_gambar": "Apa pun acaranya, siapa pun tamunya, Kopi Padu Rasa jadi bagian hangat ceritanya.",
+              "judul": { "id": "Big Order dan Katering Kopi", "en": "Big Orders and Coffee Catering" },
               "paket": [
-                { "nama": "Padu-Go", "isi": "Minimum order 50 cup, styrofoam, pengiriman (excluded)" },
-                { "nama": "Padu-Big", "isi": "Minimum order 250 cup, pengiriman, booth, 2 barista (excluded)" },
-                { "nama": "Padu-Prime", "isi": "Minimum order 250 cup, pengiriman (+2 barista), booth, custom greetings" }
+                { "nama": "Padu GO!", "keterangan": { "id": "Bulk Order", "en": "Bulk Order" } },
+                { "nama": "Padu Prime", "keterangan": { "id": "Katering Kopi", "en": "Coffee Catering" } },
+                { "nama": "Padu Big", "keterangan": { "id": "Katering Kopi", "en": "Coffee Catering" } }
               ],
-              "link": "tidak ada (gambar saja)"
+              "ajakan": { "id": "Pesan Sekarang", "en": "Order Now" },
+              "nomor": "0881-0367-54178",
+              "jika_ditekan": "Membuka WhatsApp 0881-0367-54178 dengan pesan \"Halo Kopi Padu Rasa, saya mau pesan Big Order / katering kopi.\"",
+              "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan%20Big%20Order%20%2F%20katering%20kopi."
             },
             {
               "no": 2,
               "judul": "Pesan Cepat?",
-              "isi_gambar": "WhatsApp Kopi Padu Rasa 0821 8717 165, atau klik HP ini yah. Gelembung chat: \"Min, Saya Mau Order\".",
-              "jika_ditekan": "Membuka WhatsApp 0821-8717-165 dengan pesan \"Halo Kopi Padu Rasa, saya mau pesan.\"",
-              "link": "https://wa.me/628218717165?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+              "isi_gambar": "WhatsApp Kopi Padu Rasa 0881-0367-54178, atau klik HP ini yah. Gelembung chat: \"Min, Saya Mau Order\".",
+              "jika_ditekan": "Membuka WhatsApp 0881-0367-54178 dengan pesan \"Halo Kopi Padu Rasa, saya mau pesan.\"",
+              "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
             },
             {
               "no": 3,
@@ -1102,8 +1117,8 @@
             "en": "What matters most is the willingness to start."
           },
           "tombol": {
-            "teks": "WhatsApp 0823 4614 5331",
-            "link": "https://wa.me/6282346145331?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20ingin%20melamar%20pekerjaan."
+            "teks": "WhatsApp 0881-0367-54178",
+            "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20ingin%20melamar%20pekerjaan."
           }
         }
       ]
@@ -1127,7 +1142,7 @@
         {
           "nama": "Kanal kontak",
           "kartu": [
-            { "label": "WhatsApp", "isi": "0821-8717-165", "link": "https://wa.me/628218717165" },
+            { "label": "WhatsApp", "isi": "0881-0367-54178", "link": "https://wa.me/62881036754178" },
             {
               "label": "Email",
               "isi": "[email@domain.com]",

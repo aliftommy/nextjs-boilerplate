@@ -10,7 +10,7 @@ const ORG = {
   name: SITE.nama_brand,
   legalName: SITE.perusahaan,
   address: { '@type': 'PostalAddress', streetAddress: SITE.kantor_pusat.jalan, addressLocality: 'Makassar', addressRegion: 'Sulawesi Selatan', addressCountry: 'ID' },
-  contactPoint: [{ '@type': 'ContactPoint', telephone: '+62-821-8717-165', contactType: 'customer service', availableLanguage: ['Indonesian', 'English'] }],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: '+62-881-0367-54178', contactType: 'customer service', availableLanguage: ['Indonesian', 'English'] }],
   sameAs: Object.values(SITE.sosial_media).map((s) => s.link).filter((l) => !l.includes('wa.me')),
 };
 

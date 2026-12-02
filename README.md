@@ -83,7 +83,7 @@ Layout: `foto beranda/section1.jpg`. Satu kartu berisi slider 3 slide (`componen
 
 Semua nomor WhatsApp di situs (pemesanan, Big Order, karir, footer, tombol chat) memakai **0881-0367-54178**, kecuali kemitraan yang tetap memakai nomor khusus **0851 7704 9460**, diatur di `situs.kontak` dan `situs.pesan_pembuka_whatsapp` di JSON. Nomor di poster Pesan Cepat tercetak di gambarnya: sumber yang sudah diganti nomornya ada di `foto beranda/Fast order - nomor 0881.png`. Kalau nomor berubah lagi, gambar poster ini juga perlu dibuat ulang.
 
-Di layar lebar teks diletakkan di atas gambar seperti mockup; di HP teks disusun di atas gambar mobil & booth.
+Tata letaknya sama di semua layar (seperti mockup): teks diletakkan di atas gambar, dan seluruh isi kartu (teks, badge, nomor, slide Seliter Padu) mengecil mengikuti lebar layar, seperti gambar yang diperkecil. Ukuran di dalam kartu memakai satuan `cqi` (1cqi = 1% lebar kartu). Hanya tombol panah yang punya ukuran minimum supaya tetap bisa ditekan di HP.
 
 ## Dua bahasa
 

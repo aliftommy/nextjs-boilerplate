@@ -79,9 +79,9 @@ Pilihan bahasa ID/EN ada di menu ponsel dan footer.
 Layout: `foto beranda/section1.jpg`. Satu kartu berisi slider 3 slide (`components/home/HeroSlider.js`):
 
 1. **Big Order dan Katering Kopi**. Gambar latarnya (mobil, booth, kota, bukit) `public/img/beranda/big-order-*.webp` dipotong dari mockup dengan `node scripts/buat-gambar-big-order.mjs`. Judul, badge Padu GO! / Padu Prime / Padu Big, ajakan, dan nomor telepon adalah teks HTML dari `Hero slider` di JSON. Nomor **0881-0367-54178** membuka WhatsApp dengan pesan pembuka (`situs.pesan_pembuka_whatsapp.big_order`).
-2. Pesan Cepat (gambar poster; sisi kartu yang kosong diisi versi buram poster yang sama), 3. Seliter Padu.
+2. Pesan Cepat (gambar poster `foto beranda/pesan-cepat.png`, 2076 × 814 px, sama dengan ukuran kartu, jadi gambar mengisi penuh kartu), 3. Seliter Padu.
 
-Semua nomor WhatsApp di situs (pemesanan, Big Order, karir, footer, tombol chat) memakai **0881-0367-54178**, kecuali kemitraan yang tetap memakai nomor khusus **0851 7704 9460**, diatur di `situs.kontak` dan `situs.pesan_pembuka_whatsapp` di JSON. Nomor di poster Pesan Cepat tercetak di gambarnya: sumber yang sudah diganti nomornya ada di `foto beranda/Fast order - nomor 0881.png`. Kalau nomor berubah lagi, gambar poster ini juga perlu dibuat ulang.
+Semua nomor WhatsApp di situs (pemesanan, Big Order, karir, footer, tombol chat) memakai **0881-0367-54178**, kecuali kemitraan yang tetap memakai nomor khusus **0851 7704 9460**, diatur di `situs.kontak` dan `situs.pesan_pembuka_whatsapp` di JSON. Nomor di poster Pesan Cepat tercetak di gambarnya: sumbernya `foto beranda/pesan-cepat.png`, diubah menjadi `public/img/beranda/slide-pesan-cepat-{800,1200,1600,2076}.webp` (webp kualitas 82). Kalau nomor berubah lagi, gambar poster ini juga perlu dibuat ulang.
 
 Tata letaknya sama di semua layar (seperti mockup): teks diletakkan di atas gambar, dan seluruh isi kartu (teks, badge, nomor, slide Seliter Padu) mengecil mengikuti lebar layar, seperti gambar yang diperkecil. Ukuran di dalam kartu memakai satuan `cqi` (1cqi = 1% lebar kartu). Hanya tombol panah yang punya ukuran minimum supaya tetap bisa ditekan di HP.
 
@@ -109,13 +109,12 @@ Pengunjung yang mematikan animasi di pengaturan HP atau komputernya langsung mel
 ## Foto produk & toko
 
 - **Foto produk:** taruh di `public/img/produk/<slug>.webp` (beserta `-besar`, `-hangat`, `-1l` bila ada), lalu tambahkan nama produknya ke `SLUG` di `lib/data.js`.
-- **Foto toko:** setiap toko perlu tiga file di `public/img/toko/`:
-  - `<file>-600.webp` dan `<file>-900.webp` untuk kartu (boleh dipotong).
-  - `<file>-full.webp` untuk pop-up (foto utuh).
+- **Foto toko:** foto mentahnya di `foto outlet/`. Setiap toko perlu tiga file di `public/img/toko/`:
+  - `<file>-600.webp` dan `<file>-900.webp` untuk kartu: potongan persegi (600 × 600 dan 900 × 900 px).
+  - `<file>-full.webp` untuk pop-up: foto utuh, sisi terpanjang paling besar 1600 px.
 
-  Daftarkan tokonya di `STORE_PHOTO` di `lib/data.js`, misalnya `Pajjaiang: { file: 'pajjaiang', rasio: [1, 1], posisi: 0.5 }`.
-  - `rasio` diisi rasio file kartu.
-  - `posisi` diisi letak potongan kartu di foto utuh, supaya animasi pop-up pas. Foto tegak dipotong atas-bawah (0 = atas, 0.5 = tengah, 1 = bawah); foto mendatar dipotong kiri-kanan (0 = kiri, 0.5 = tengah, 1 = kanan).
+  Lalu di `data/informasi-website.json` (Lokasi → Daftar toko), tambahkan ke toko itu `"foto": "<file>"` dan `"posisi_foto"`, misalnya `"foto": "bougenville", "posisi_foto": 0.4`.
+  - `posisi_foto` diisi letak potongan persegi di foto utuh, sama dengan yang dipakai saat membuat file 600/900, supaya animasi pop-up pas. Foto tegak dipotong atas-bawah (0 = atas, 0.5 = tengah, 1 = bawah); foto mendatar dipotong kiri-kanan (0 = kiri, 0.5 = tengah, 1 = kanan). Bila tidak diisi, dianggap 0.5.
   - Toko yang belum punya foto memakai logo (`public/img/toko/logo-600.webp` & `-900.webp`, dari `foto beranda/Logo Profil`) sebagai pengganti. Logo ini tidak bisa diklik. Matikan lewat `LOGO_FOR_NO_PHOTO` di `components/lokasi/LokasiPage.js`.
   - Sementara ini toko yang punya foto ditaruh paling atas (`PHOTO_FIRST` di `lib/data.js`). Ubah ke `false` untuk kembali ke urutan JSON.
 

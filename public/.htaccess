@@ -19,6 +19,10 @@ Options -Indexes
   </Else>
 </IfModule>
 
+<IfModule mod_mime.c>
+  AddType font/otf .otf
+</IfModule>
+
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml font/ttf
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml font/ttf font/otf
 </IfModule>

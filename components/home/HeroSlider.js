@@ -17,8 +17,8 @@ function imgSet(base, widths, main) {
   return { src: `${base}-${main}.webp`, srcSet: widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ') };
 }
 const PLATE = imgSet('/img/beranda/big-order', [800, 1200, 1600, 2076], 1600);
-// small copy (blurred) fills the card around a poster whose shape differs from the card's
-const slideImg = (name) => ({ ...imgSet(`/img/beranda/slide-${name}`, [800, 1200, 1600, 2400], 1600), small: `/img/beranda/slide-${name}-800.webp` });
+// poster slides are cut to the card's shape (2076 × 814), so they fill it edge to edge
+const slideImg = (name) => imgSet(`/img/beranda/slide-${name}`, [800, 1200, 1600, 2076], 1600);
 
 const BOTTLES = [
   { img: 'coklat-1l', l: '0%', b: '4%', r: '-10deg' },
@@ -102,8 +102,7 @@ function PosterSlide({ img, alt, href, label }) {
   return (
     <div className="slide slide--poster" role="group" aria-roledescription="slide" aria-label={label}>
       <Media className="slide__media" {...extra}>
-        <img className="slide__fill" src={img.small} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img className="slide__img" src={img.src} srcSet={img.srcSet} sizes="(min-width: 1260px) 820px, 100vw" width="1600" height="933" loading="lazy" decoding="async" alt={alt} />
+        <img className="slide__img" src={img.src} srcSet={img.srcSet} sizes="(min-width: 1760px) 1600px, 100vw" width="2076" height="814" loading="lazy" decoding="async" alt={alt} />
       </Media>
     </div>
   );

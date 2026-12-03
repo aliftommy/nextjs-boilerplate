@@ -2,13 +2,13 @@
   "keterangan": "Isi teks website Kopi Padu Rasa per halaman beserta alamat link-nya, dalam dua bahasa (id = Indonesia, en = English). Teks dalam [kurung siku] = placeholder yang belum diisi. Link yang diawali \"/\" adalah halaman di situs ini sendiri (mis. \"/menu\" = halaman Menu). Tulisan {jumlah_toko} otomatis diganti jumlah toko di halaman Lokasi, jadi angka toko tidak perlu diubah manual. Menambah atau menghapus toko, produk, langkah, poin, atau paragraf cukup dengan menambah atau menghapus isinya di file ini; nomor urut dibuat otomatis.",
   "situs": {
     "nama_brand": "Kopi Padu Rasa",
-    "perusahaan": "PT. Sinergi Rasa Nusantara",
+    "perusahaan": "PT. Padu Rasa Group",
     "jenis_usaha": { "id": "Kopi to go", "en": "Coffee to go" },
     "wilayah": { "id": "Sulawesi Selatan", "en": "South Sulawesi" },
     "jam_buka": { "id": "24 jam (semua toko)", "en": "24 hours (all stores)" },
     "bahasa_situs": ["Bahasa Indonesia", "English"],
     "kantor_pusat": {
-      "perusahaan": "PT. Sinergi Rasa Nusantara",
+      "perusahaan": "PT. Padu Rasa Group",
       "jalan": "Jl Urip Sumoharjo",
       "kota": { "id": "Makassar, Sulawesi Selatan", "en": "Makassar, South Sulawesi" },
       "negara": "Indonesia"
@@ -21,20 +21,20 @@
     },
     "pesan_pembuka_whatsapp": {
       "pemesanan": {
-        "pesan": "Halo Kopi Padu Rasa, saya mau pesan.",
-        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+        "pesan": "Halo MinPadu, saya mau pesan.",
+        "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20mau%20pesan."
       },
       "big_order": {
-        "pesan": "Halo Kopi Padu Rasa, saya mau pesan Big Order / katering kopi.",
-        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan%20Big%20Order%20%2F%20katering%20kopi."
+        "pesan": "Halo MinPadu, saya mau pesan Big Order / katering kopi.",
+        "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20mau%20pesan%20Big%20Order%20%2F%20katering%20kopi."
       },
       "kemitraan": {
-        "pesan": "Halo Kopi Padu Rasa, saya tertarik dengan program kemitraan.",
-        "link": "https://wa.me/6285177049460?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20tertarik%20dengan%20program%20kemitraan."
+        "pesan": "Halo MinPadu, saya tertarik dengan program kemitraan.",
+        "link": "https://wa.me/6285177049460?text=Halo%20MinPadu%2C%20saya%20tertarik%20dengan%20program%20kemitraan."
       },
       "karir": {
-        "pesan": "Halo Kopi Padu Rasa, saya ingin melamar pekerjaan.",
-        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20ingin%20melamar%20pekerjaan."
+        "pesan": "Halo MinPadu, saya ingin melamar pekerjaan.",
+        "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20ingin%20melamar%20pekerjaan."
       }
     },
     "sosial_media": {
@@ -63,7 +63,7 @@
       {
         "aplikasi": "WhatsApp",
         "cara": { "id": "Pesan langsung ke 0881-0367-54178", "en": "Order directly via 0881-0367-54178" },
-        "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+        "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20mau%20pesan."
       }
     ],
     "navigasi": [
@@ -72,11 +72,7 @@
       { "id": "Kemitraan", "en": "Partnership", "link": "/kemitraan" },
       { "id": "Lokasi", "en": "Locations", "link": "/lokasi" },
       { "id": "Karir", "en": "Careers", "link": "/karir" }
-    ],
-    "halaman_nonaktif": {
-      "daftar": [{ "nama": "Kontak", "link": "/kontak" }, { "nama": "Tentang", "link": "/tentang" }],
-      "keterangan": "Dimatikan sementara: tidak tampil di menu, alamatnya dialihkan ke Beranda."
-    }
+    ]
   },
   "bagian_di_semua_halaman": {
     "header": {
@@ -167,15 +163,15 @@
               ],
               "ajakan": { "id": "Pesan Sekarang", "en": "Order Now" },
               "nomor": "0881-0367-54178",
-              "jika_ditekan": "Membuka WhatsApp 0881-0367-54178 dengan pesan \"Halo Kopi Padu Rasa, saya mau pesan Big Order / katering kopi.\"",
-              "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan%20Big%20Order%20%2F%20katering%20kopi."
+              "jika_ditekan": "Membuka WhatsApp 0881-0367-54178 dengan pesan \"Halo MinPadu, saya mau pesan Big Order / katering kopi.\"",
+              "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20mau%20pesan%20Big%20Order%20%2F%20katering%20kopi."
             },
             {
               "no": 2,
               "judul": "Pesan Cepat?",
               "isi_gambar": "WhatsApp Kopi Padu Rasa 0881-0367-54178, atau klik HP ini yah. Gelembung chat: \"Min, Saya Mau Order\".",
-              "jika_ditekan": "Membuka WhatsApp 0881-0367-54178 dengan pesan \"Halo Kopi Padu Rasa, saya mau pesan.\"",
-              "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20mau%20pesan."
+              "jika_ditekan": "Membuka WhatsApp 0881-0367-54178 dengan pesan \"Halo MinPadu, saya mau pesan.\"",
+              "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20mau%20pesan."
             },
             {
               "no": 3,
@@ -196,7 +192,7 @@
         {
           "nama": "Kartu ajakan Lokasi",
           "label_kecil": { "id": "Lokasi", "en": "Locations" },
-          "judul": { "id": "{jumlah_toko} Toko, Cari yang Terdekat!", "en": "{jumlah_toko} Stores, Find the Nearest!" },
+          "judul": { "id": "{jumlah_toko} Toko, Cari yang Terdekat!", "en": "{jumlah_toko} Stores, Find the Nearest One!" },
           "teks": {
             "id": "Temukan Kopi Padu Rasa terdekat dan nikmati kopi favoritmu kapan saja.",
             "en": "Find the nearest Kopi Padu Rasa and enjoy your favorite coffee anytime."
@@ -357,7 +353,7 @@
         {
           "nama": "Judul halaman",
           "label_kecil": { "id": "Lokasi", "en": "Locations" },
-          "judul": { "id": "{jumlah_toko} toko, cari yang paling dekat", "en": "{jumlah_toko} stores: find the nearest" },
+          "judul": { "id": "{jumlah_toko} toko, cari yang paling dekat", "en": "{jumlah_toko} stores: find the nearest one" },
           "teks": {
             "id": "Semua toko buka 24 jam. Cek petunjuk arah, atau langsung pesan dari toko pilihanmu di GoFood, GrabFood, dan ShopeeFood.",
             "en": "Every store is open 24 hours. Get directions, or order straight from the store you pick on GoFood, GrabFood, or ShopeeFood."
@@ -373,7 +369,7 @@
             "jam": { "id": "Buka 24 jam", "en": "Open 24 hours" },
             "dine_in": { "id": "Dine in", "en": "Dine-in" },
             "takeaway": { "id": "Takeaway", "en": "Takeaway" },
-            "label_layanan": { "id": "Layanan", "en": "Service" },
+            "label_layanan": { "id": "Layanan", "en": "Services" },
             "tombol": { "id": "Petunjuk arah →", "en": "Directions →" }
           },
           "toko": [
@@ -551,6 +547,8 @@
             },
             {
               "nama": "Bougenville",
+              "foto": "bougenville",
+              "posisi_foto": 0.4,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/cT7AfuYnWDr1mhG99",
                 "GoFood": "https://gofood.link/a/UaDnTKo",
@@ -861,7 +859,7 @@
                 ],
                 "catatan": [
                   {
-                    "judul": { "id": "Hak atas Laba", "en": "Profit Rights" },
+                    "judul": { "id": "Hak atas Laba", "en": "Right to Profits" },
                     "id": "Hak investor atas laba mengikuti porsi setoran modal dan ketentuan bagi hasil.",
                     "en": "The investor's right to profit follows their share of paid-in capital and the profit-sharing terms."
                   },
@@ -934,7 +932,7 @@
           },
           "tombol": {
             "teks": "WhatsApp 0851 7704 9460",
-            "link": "https://wa.me/6285177049460?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20tertarik%20dengan%20program%20kemitraan."
+            "link": "https://wa.me/6285177049460?text=Halo%20MinPadu%2C%20saya%20tertarik%20dengan%20program%20kemitraan."
           }
         }
       ]
@@ -973,10 +971,10 @@
           "nama": "Lowongan",
           "keterangan": "Section \"We Are Hiring\", tampil tepat di bawah judul halaman Karir. Isinya satu kartu yang membuka halaman lowongan /karir/barista-pinrang-sidrap/ (kualifikasi, berkas, benefit, dan tombol kirim lamaran). Beri \"tampil\": false untuk menutup lowongan: kartunya hilang dari halaman Karir dan halaman lowongannya jadi 404. \"gambar\" = gambar di kartu, \"gambar_detail\" = gambar di halaman lowongan; keduanya nama file di public/img/karir/ tanpa .webp.",
           "judul": { "id": "We Are Hiring", "en": "We Are Hiring" },
-          "label_lokasi": { "id": "Lokasi penempatan", "en": "Placement" },
+          "label_lokasi": { "id": "Lokasi penempatan", "en": "Work location" },
           "tombol_detail": { "id": "Lihat syarat & cara melamar", "en": "Requirements & how to apply" },
           "judul_kualifikasi": { "id": "Kualifikasi", "en": "Requirements" },
-          "judul_berkas": { "id": "Berkas lamaran", "en": "Documents" },
+          "judul_berkas": { "id": "Berkas lamaran", "en": "Application documents" },
           "judul_benefit": { "id": "Benefit", "en": "Benefits" },
           "lowongan": {
             "tampil": true,
@@ -1003,14 +1001,13 @@
             "berkas": [
               { "id": "Curriculum Vitae (CV)", "en": "CV" },
               { "id": "Surat lamaran", "en": "Cover letter" },
-              { "id": "Pas foto", "en": "ID photo" },
-              { "id": "Foto ijazah", "en": "Diploma photo" },
-              { "id": "Foto KTP & KK", "en": "ID & family card photos" }
+              { "id": "Pas foto", "en": "Passport photo" },
+              { "id": "Foto ijazah", "en": "Photo of diploma" },
+              { "id": "Foto KTP & KK", "en": "Photo of ID card (KTP) & family card (KK)" }
             ],
             "benefit": [
               { "id": "Gaji pokok", "en": "Base salary" },
               { "id": "Bonus kinerja", "en": "Performance bonus" },
-              { "id": "THR", "en": "Holiday bonus (THR)" },
               { "id": "Jenjang karir", "en": "Career path" }
             ],
             "ajakan": { "id": "Segera kirim lamaranmu melalui link berikut:", "en": "Send your application now through this link:" },
@@ -1118,119 +1115,8 @@
           },
           "tombol": {
             "teks": "WhatsApp 0881-0367-54178",
-            "link": "https://wa.me/62881036754178?text=Halo%20Kopi%20Padu%20Rasa%2C%20saya%20ingin%20melamar%20pekerjaan."
+            "link": "https://wa.me/62881036754178?text=Halo%20MinPadu%2C%20saya%20ingin%20melamar%20pekerjaan."
           }
-        }
-      ]
-    },
-    {
-      "nama": "Kontak",
-      "alamat": "/kontak",
-      "status": "nonaktif (dialihkan ke Beranda)",
-      "judul_tab": { "id": "Kontak · Kopi Padu Rasa", "en": "Contact · Kopi Padu Rasa" },
-      "deskripsi_google": "[belum diisi]",
-      "bagian": [
-        {
-          "nama": "Judul halaman",
-          "label_kecil": { "id": "Kontak", "en": "Contact" },
-          "judul": { "id": "Ngobrol dengan kami", "en": "Talk to us" },
-          "teks": {
-            "id": "[Untuk pertanyaan umum, kerja sama, atau masukan.]",
-            "en": "[For general questions, collaborations or feedback.]"
-          }
-        },
-        {
-          "nama": "Kanal kontak",
-          "kartu": [
-            { "label": "WhatsApp", "isi": "0881-0367-54178", "link": "https://wa.me/62881036754178" },
-            {
-              "label": "Email",
-              "isi": "[email@domain.com]",
-              "link": "mailto:email@domain.com",
-              "catatan": "placeholder, email belum diisi"
-            },
-            { "label": "Instagram", "isi": "@kopipadurasa", "link": "https://www.instagram.com/kopipadurasa/" },
-            {
-              "label": { "id": "Kantor pusat", "en": "Head office" },
-              "isi": "[Alamat kantor pusat]",
-              "link": "tidak ada (teks saja)"
-            }
-          ],
-          "peta": "[Peta kantor pusat (embed Google Maps) belum dipasang]"
-        }
-      ]
-    },
-    {
-      "nama": "Tentang",
-      "alamat": "/tentang",
-      "status": "nonaktif (dialihkan ke Beranda)",
-      "judul_tab": { "id": "Tentang Kami · Kopi Padu Rasa", "en": "About Us · Kopi Padu Rasa" },
-      "deskripsi_google": "[belum diisi]",
-      "bagian": [
-        {
-          "nama": "Judul halaman",
-          "label_kecil": { "id": "Tentang Kami", "en": "About Us" },
-          "judul": { "id": "[Kenapa Kopi Padu Rasa ada]", "en": "[Why Kopi Padu Rasa exists]" },
-          "teks": { "id": "[Satu kalimat misi atau keyakinan brand.]", "en": "[One sentence on the brand's mission or belief.]" }
-        },
-        {
-          "nama": "Cerita kami",
-          "judul": { "id": "Cerita kami", "en": "Our story" },
-          "teks": [
-            {
-              "id": "[Siapa pendirinya, kapan dan di mana mulai, masalah apa yang ingin diselesaikan.]",
-              "en": "[Who founded it, when and where it started, what problem it set out to solve.]"
-            },
-            {
-              "id": "[Prinsip yang dipegang, mis. soal biji kopi, rasa, dan kecepatan penyajian.]",
-              "en": "[Principles, e.g. about beans, taste and speed of service.]"
-            }
-          ],
-          "foto": "[Foto tim / barista / toko pertama, 1200 × 1500 px]"
-        },
-        {
-          "nama": "Perjalanan kami",
-          "judul": { "id": "Perjalanan kami", "en": "Our journey" },
-          "linimasa": [
-            {
-              "tahun": "[20XX]",
-              "judul": { "id": "Toko pertama", "en": "Our first store" },
-              "teks": { "id": "[Cerita awal berdiri]", "en": "[How it all began]" }
-            },
-            {
-              "tahun": "[20XX]",
-              "judul": { "id": "[Momen penting]", "en": "[Milestone]" },
-              "teks": { "id": "[Keterangan singkat]", "en": "[Short description]" }
-            },
-            {
-              "tahun": "[20XX]",
-              "judul": { "id": "[Momen penting]", "en": "[Milestone]" },
-              "teks": { "id": "[Keterangan singkat]", "en": "[Short description]" }
-            },
-            {
-              "tahun": { "id": "Hari ini", "en": "Today" },
-              "judul": { "id": "30 toko", "en": "30 stores" },
-              "teks": { "id": "[Tersebar di kota mana saja]", "en": "[Which cities we serve]" }
-            }
-          ]
-        },
-        {
-          "nama": "Yang kami pegang",
-          "judul": { "id": "Yang kami pegang", "en": "What we stand for" },
-          "nilai": [
-            {
-              "judul": { "id": "[Nilai 1]", "en": "[Value 1]" },
-              "teks": { "id": "[Penjelasan singkat]", "en": "[Short explanation]" }
-            },
-            {
-              "judul": { "id": "[Nilai 2]", "en": "[Value 2]" },
-              "teks": { "id": "[Penjelasan singkat]", "en": "[Short explanation]" }
-            },
-            {
-              "judul": { "id": "[Nilai 3]", "en": "[Value 3]" },
-              "teks": { "id": "[Penjelasan singkat]", "en": "[Short explanation]" }
-            }
-          ]
         }
       ]
     }

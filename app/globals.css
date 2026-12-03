@@ -317,12 +317,6 @@ dialog.modal::backdrop {
 .store-pick__no { width: 26px; flex: none; font: 700 16px/1 var(--f-display); color: var(--latte); }
 .store-pick__name { flex: 1; font-weight: 700; }
 .store-pick__item.is-off .store-pick__name { color: var(--muted); font-weight: 600; }
-.store-pick__tag {
-  display: inline-block; margin-left: 6px; vertical-align: 2px;
-  font-size: 11px; font-weight: 800; letter-spacing: .03em;
-  color: var(--caramel-dark); background: rgba(192, 127, 67, .15);
-  padding: 3px 8px; border-radius: 999px;
-}
 .store-pick__go {
   flex: none; padding: 8px 13px; border-radius: 999px;
   background: var(--cream-2); color: var(--brown-2);

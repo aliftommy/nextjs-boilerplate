@@ -1,15 +1,14 @@
 'use client';
 import { useRef, useState } from 'react';
-import { ADDONS, MENU, page, part } from '@/lib/data';
+import { ADDONS, MENU, part } from '@/lib/data';
 import { gsap, motionOK, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import ProductCard from '../ProductCard';
-import { useDocTitle, useLang } from '../lang';
+import { useLang } from '../lang';
 import { useReveal } from '../reveal';
 import { AppGrid } from '../ui';
 
 const catId = (c) => c.alamat_bagian.split('#')[1] || '';
 const CATS = [...MENU.kategori.map((c) => ({ id: catId(c), c })), { id: 'padu-plus', addons: true }];
-const TAB = page('Menu').judul_tab;
 const HEAD = part('Menu', 'Pesan lewat aplikasi');
 
 function stickyOffset() {
@@ -24,7 +23,6 @@ export default function MenuPage() {
   const { t, L } = useLang();
   const [active, setActive] = useState(null);
   useReveal(ref);
-  useDocTitle(TAB.id, TAB.en);
 
   useGSAP((ctx, contextSafe) => {
     const nav = navRef.current;

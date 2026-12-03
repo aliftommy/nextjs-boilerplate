@@ -10,14 +10,6 @@ import { T, useLang } from './lang';
 const UICtx = createContext(null);
 export const useUI = () => useContext(UICtx);
 
-function storage(k, v) {
-  try {
-    if (v === undefined) return localStorage.getItem(k);
-    localStorage.setItem(k, v);
-  } catch {}
-  return null;
-}
-
 export function UIProvider({ children }) {
   const [drawer, setDrawer] = useState({ open: false, instant: false });
   const [order, setOrder] = useState(false);
@@ -144,22 +136,14 @@ function OrderDialog({ open, onClose }) {
 function StoreDialog({ app, onClose }) {
   const { t, L } = useLang();
   const [shownApp, setShownApp] = useState(null);
-  const [last, setLast] = useState(null);
   const listRef = useRef(null);
   if (app && app !== shownApp) setShownApp(app);
 
-  const list = useMemo(() => {
-    if (!shownApp) return [];
-    const l = STORES.slice();
-    const i = l.findIndex((s) => s.nama === last && onApp(s, shownApp));
-    if (i > 0) l.unshift(l.splice(i, 1)[0]);
-    return l;
-  }, [shownApp, last]);
-
+  const list = shownApp ? STORES : [];
   const n = shownApp ? countOn(shownApp) : 0;
   return (
     <Modal open={!!app} onClose={onClose} className="modal--tall" labelledBy="storeTitle"
-      onOpen={() => { setLast(storage('kpr-last-store')); if (listRef.current) listRef.current.scrollTop = 0; }}>
+      onOpen={() => { if (listRef.current) listRef.current.scrollTop = 0; }}>
       <CloseBtn />
       <p className="kicker">{shownApp}</p>
       <h2 className="modal__title" id="storeTitle">{t(POP.judul)}</h2>
@@ -169,16 +153,12 @@ function StoreDialog({ app, onClose }) {
       <ul className="store-pick" ref={listRef}>
         {list.map((s) => {
           const ok = onApp(s, shownApp);
-          const isLast = ok && s.nama === last;
           return (
             <li key={s.no} className={'store-pick__item' + (ok ? '' : ' is-off')}>
               <span className="store-pick__no">{s.no}</span>
-              <span className="store-pick__name">
-                {s.nama}
-                {isLast && <span className="store-pick__tag">{L('Terakhir', 'Last used')}</span>}
-              </span>
+              <span className="store-pick__name">{s.nama}</span>
               {ok ? (
-                <a className="store-pick__go" href={s.link[shownApp]} target="_blank" rel="noopener" onClick={() => storage('kpr-last-store', s.nama)}>
+                <a className="store-pick__go" href={s.link[shownApp]} target="_blank" rel="noopener">
                   {t(POP.label_toko_tersedia)}
                   <span className="sr-only"> {s.nama} {L('di', 'on')} {shownApp}</span>
                 </a>

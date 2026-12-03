@@ -1,14 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { useRef } from 'react';
-import { JOB, JOB_HREF, JOB_OPEN, JOB_PART, page, part } from '@/lib/data';
+import { JOB, JOB_HREF, JOB_OPEN, JOB_PART, part } from '@/lib/data';
 import { gsap, motionOK, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { IconWa } from '../icons';
-import { useDocTitle, useLang } from '../lang';
+import { useLang } from '../lang';
 import { useReveal } from '../reveal';
 import JobPlaces from './JobPlaces';
 
-const TAB = page('Karir').judul_tab;
 const HEAD = part('Karir', 'Judul halaman');
 const GROW = part('Karir', 'Bertumbuh Bersama');
 const VALUES = part('Karir', 'Belajar · Bersama · Berdampak');
@@ -115,7 +114,6 @@ export default function KarirPage() {
   const ref = useRef(null);
   const { t } = useLang();
   useReveal(ref);
-  useDocTitle(TAB.id, TAB.en);
 
   return (
     <main id="konten" ref={ref}>

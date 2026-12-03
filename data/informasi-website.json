@@ -313,7 +313,7 @@
             },
             {
               "judul": { "id": "Camilan", "en": "Snacks" },
-              "produk": [{ "nama": "Tahu So", "harga": "Rp 13.000", "tampil": false }],
+              "produk": [{ "nama": "Tahu So", "foto": "tahu-so", "harga": "Rp 13.000" }],
               "alamat_bagian": "/menu#menu-camilan"
             }
           ]
@@ -451,6 +451,8 @@
             },
             {
               "nama": "Samata",
+              "foto": "samata",
+              "posisi_foto": 0.5,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/LjpRWTVScZ5qVSFv8",
                 "GoFood": "https://gofood.link/a/TaDzoYq",
@@ -490,7 +492,7 @@
                 "petunjuk_arah": "https://maps.app.goo.gl/6kbzoyAhz8E65XWWA",
                 "GoFood": "https://gofood.link/a/TwFApK3",
                 "GrabFood": "https://app.grab.com/s/FCsjdvKF",
-                "ShopeeFood": "belum ada"
+                "ShopeeFood": "https://shopee.co.id/universal-link/now-food/shop/23160644?deep_and_deferred=1&shareChannel=copy_link"
               }
             },
             {
@@ -516,6 +518,8 @@
             },
             {
               "nama": "Aroepala",
+              "foto": "aroepala",
+              "posisi_foto": 0.6,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/ikHn55N8DTP41wXT9",
                 "GoFood": "https://gofood.link/a/TXARYeo",
@@ -643,10 +647,12 @@
             },
             {
               "nama": "Pattalassang",
+              "foto": "pattalassang",
+              "posisi_foto": 0.7,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/RdpsUJo2NYcHfZM37",
                 "GoFood": "https://gofood.link/a/UKMVy1Y",
-                "GrabFood": "belum ada",
+                "GrabFood": "https://app.grab.com/s/ktcrIGpq",
                 "ShopeeFood": "https://shopee.co.id/universal-link/now-food/shop/23895133?deep_and_deferred=1"
               }
             },
@@ -662,6 +668,8 @@
             },
             {
               "nama": "Pare-Pare",
+              "foto": "pare-pare",
+              "posisi_foto": 0.75,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/Jj76mbjR4CC32bYS9",
                 "GoFood": "belum ada",
@@ -671,15 +679,19 @@
             },
             {
               "nama": "Bone",
+              "foto": "bone",
+              "posisi_foto": 0.6,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/M4jsWbShokpLQDLr8",
                 "GoFood": "belum ada",
                 "GrabFood": "belum ada",
-                "ShopeeFood": "belum ada"
+                "ShopeeFood": "https://shopee.co.id/universal-link/now-food/shop/24268138?deep_and_deferred=1&shareChannel=copy_link"
               }
             },
             {
               "nama": "Soppeng",
+              "foto": "soppeng",
+              "posisi_foto": 0.5,
               "link": {
                 "petunjuk_arah": "https://maps.app.goo.gl/oxfYUbkx5WYEmAnD7",
                 "GoFood": "belum ada",

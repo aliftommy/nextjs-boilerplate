@@ -3,14 +3,13 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { FAVS, STORE_COUNT, href, page, part } from '@/lib/data';
 import ProductCard from '../ProductCard';
-import { useDocTitle, useLang } from '../lang';
+import { useLang } from '../lang';
 import { useReveal } from '../reveal';
 import HeroSlider, { HeroVeil } from './HeroSlider';
 
 const PIN = 'M0 22S-14 9-14 0a14 14 0 0 1 28 0c0 9-14 22-14 22z';
 const PINS = ['translate(130 92)', 'translate(222 52) scale(.8)', 'translate(66 150) scale(.75)', 'translate(250 160) scale(.7)'];
 const HOME = page('Beranda');
-const TAB = HOME.judul_tab;
 const FAV = part('Beranda', 'Menu favorit');
 const LOKASI = part('Beranda', 'Kartu ajakan Lokasi');
 const MITRA = part('Beranda', 'Kartu ajakan Kemitraan');
@@ -26,7 +25,6 @@ export default function HomePage() {
   const ref = useRef(null);
   const { t } = useLang();
   useReveal(ref);
-  useDocTitle(TAB.id, TAB.en);
 
   return (
     <>

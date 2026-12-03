@@ -1,9 +1,9 @@
 'use client';
 import { useRef } from 'react';
-import { CARD_APPS, POP, STORE_PART, STORES, onApp, page, part } from '@/lib/data';
+import { CARD_APPS, POP, STORE_PART, STORES, onApp, part } from '@/lib/data';
 import { gsap, motionOK, useGSAP } from '@/lib/gsap';
 import { IconBag, IconDine, IconPin } from '../icons';
-import { useDocTitle, useLang } from '../lang';
+import { useLang } from '../lang';
 import { useReveal } from '../reveal';
 
 const ZOOM_IN = { duration: 0.5, ease: 'power3.out' };
@@ -30,7 +30,6 @@ const FULL = { x: 0, y: 0, scale: 1, clipPath: 'inset(0px 0px 0px 0px)' };
 
 const SHOW_STORE_PHOTOS = true;
 const LOGO_FOR_NO_PHOTO = true;
-const TAB = page('Lokasi').judul_tab;
 const HEAD = part('Lokasi', 'Judul halaman');
 
 function StoreCard({ s, first }) {
@@ -168,7 +167,6 @@ export default function LokasiPage() {
   useReveal(ref);
   usePhotoLightbox(gridRef, dlgRef);
   const { t } = useLang();
-  useDocTitle(TAB.id, TAB.en);
 
   return (
     <main id="konten" ref={ref}>

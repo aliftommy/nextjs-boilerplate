@@ -40,7 +40,7 @@ components/
   ProductCard.js         kartu produk (Beranda & Menu)
   home/ menu/ lokasi/ kemitraan/ karir/   isi tiap halaman
 data/informasi-website.json   semua teks, harga, menu, daftar toko
-lib/data.js              pembaca JSON + daftar foto produk (SLUG) & foto toko (STORE_PHOTO)
+lib/data.js              pembaca JSON: menu, daftar & urutan toko, lowongan, pasangan judul tab ID/EN
 lib/gsap.js              GSAP + plugin yang dipakai
 lib/logo.js              garis logo (dilacak dari foto Logo Profil) untuk logo yang digores
 lib/meta.js              pratinjau link (og:image) & alamat situs
@@ -91,6 +91,7 @@ Tata letaknya sama di semua layar (seperti mockup): teks diletakkan di atas gamb
 - **Teks dari JSON** memakai field `id`/`en`.
 - **Penyimpanan pilihan:** bahasa pilihan pengunjung disimpan di browser.
 - **Link langsung:** `?lang=en` membuka versi English, misalnya `/menu/?lang=en`.
+- **Judul tab:** diambil dari `judul_tab` (`id`/`en`) tiap halaman di JSON, dan ikut berganti sesuai bahasa pilihan, juga saat pindah halaman. Judul halaman 404 ada di `NOT_FOUND_TAB` (`lib/data.js`). Penggantinya diatur `components/lang.js`. HTML yang dibaca Google dan pratinjau link tetap memakai judul Indonesia.
 
 ## Animasi (GSAP)
 
@@ -108,7 +109,7 @@ Pengunjung yang mematikan animasi di pengaturan HP atau komputernya langsung mel
 
 ## Foto produk & toko
 
-- **Foto produk:** taruh di `public/img/produk/<slug>.webp` (beserta `-besar`, `-hangat`, `-1l` bila ada), lalu tambahkan nama produknya ke `SLUG` di `lib/data.js`.
+- **Foto produk:** foto mentahnya di `foto produk/` (persegi, latar putih). Ubah menjadi `public/img/produk/<nama-file>.webp` berukuran 640 × 640 px (webp kualitas 80), lalu di `data/informasi-website.json` (Menu → Daftar menu) isi `"foto": "<nama-file>"` pada produk itu. Produk dua ukuran memakai `"foto": { "Normal": "kpk", "Besar": "kpk-besar" }` (kartu menampilkan foto Normal). Produk tanpa `"foto"` memakai gambar ilustrasi; produk dengan `"tampil": false` disembunyikan, dan kategori yang semua produknya tersembunyi ikut hilang.
 - **Foto toko:** foto mentahnya di `foto outlet/`. Setiap toko perlu tiga file di `public/img/toko/`:
   - `<file>-600.webp` dan `<file>-900.webp` untuk kartu: potongan persegi (600 × 600 dan 900 × 900 px).
   - `<file>-full.webp` untuk pop-up: foto utuh, sisi terpanjang paling besar 1600 px.
@@ -140,9 +141,11 @@ Isi `out/` sudah membawa dua file pengaturan. Hosting hanya membaca yang sesuai 
 | cPanel, Hostinger, Niagahoster (Apache) | `.htaccess`. Ini **file tersembunyi**: aktifkan "Show hidden files" di File Manager / FTP supaya ikut terunggah. |
 | Netlify, Cloudflare Pages | `_headers` |
 
-Keduanya mengatur: header keamanan (CSP, anti-clickjacking, nosniff), cache (file `/_next/static/` disimpan browser 1 tahun karena namanya berubah tiap build; gambar 1 hari; halaman selalu dicek ulang), dan halaman 404. `.htaccess` juga menyalakan kompresi gzip. Sumbernya ada di `public/.htaccess` dan `public/_headers`.
+Keduanya mengatur: header keamanan (CSP, anti-clickjacking, nosniff, HSTS), cache (file `/_next/static/` disimpan browser 1 tahun karena namanya berubah tiap build; gambar 1 hari; halaman selalu dicek ulang), dan halaman 404. `.htaccess` juga menyalakan kompresi gzip dan mengalihkan `http://` serta `www.` ke `https://kopipadurasa.com` (redirect 301). Sumbernya ada di `public/.htaccess` dan `public/_headers`.
 
-Di panel hosting, nyalakan juga **SSL/HTTPS** dan **Force HTTPS** (paksa `http://` ke `https://`).
+**HSTS** (`Strict-Transport-Security`, 1 tahun) membuat browser yang pernah membuka situs selalu memakai HTTPS. Akibatnya, sertifikat SSL **harus selalu aktif**: kalau SSL mati atau kedaluwarsa, pengunjung tidak bisa melewati peringatan browser sampai SSL diperbaiki. Pastikan perpanjangan otomatis SSL di panel hosting menyala.
+
+Setiap halaman juga punya `<link rel="canonical">` (diatur di `lib/meta.js`) yang menunjuk ke alamat utamanya, misalnya `https://kopipadurasa.com/menu/`, sehingga `/menu`, `/menu/?lang=en`, dan `www.` dihitung Google sebagai satu halaman.
 
 Hasil build juga berisi `sitemap.xml` dan `robots.txt` (dibuat dari `app/sitemap.js` dan `app/robots.js`). Setelah tayang, daftarkan `https://kopipadurasa.com/sitemap.xml` di Google Search Console.
 

@@ -2,7 +2,7 @@
 import { useRef } from 'react';
 import { JOB, JOB_PART } from '@/lib/data';
 import { IconCheck } from '../icons';
-import { useDocTitle, useLang } from '../lang';
+import { useLang } from '../lang';
 import { useReveal } from '../reveal';
 import JobPlaces from './JobPlaces';
 
@@ -24,7 +24,6 @@ export default function LowonganPage() {
   const { t } = useLang();
   const job = JOB;
   useReveal(ref);
-  useDocTitle(job.judul_tab.id, job.judul_tab.en);
 
   const apply = job.link_lamaran;
 

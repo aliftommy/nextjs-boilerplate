@@ -1,14 +1,13 @@
 'use client';
 import { useRef } from 'react';
-import { page, part } from '@/lib/data';
+import { part } from '@/lib/data';
 import { gsap, motionOK, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { LOGO_PATHS, LOGO_STROKE, LOGO_VIEWBOX } from '@/lib/logo';
 import { IconWa } from '../icons';
-import { useDocTitle, useLang } from '../lang';
+import { useLang } from '../lang';
 import { useReveal } from '../reveal';
 import Investasi from './Investasi';
 
-const TAB = page('Kemitraan').judul_tab;
 const HEAD = part('Kemitraan', 'Judul halaman');
 const BENEFITS = part('Kemitraan', 'Keuntungan Investasi');
 const STEPS = part('Kemitraan', 'Alur Kemitraan');
@@ -94,7 +93,6 @@ export default function KemitraanPage() {
   const ref = useRef(null);
   const { t } = useLang();
   useReveal(ref);
-  useDocTitle(TAB.id, TAB.en);
 
   return (
     <main id="konten" ref={ref}>

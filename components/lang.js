@@ -1,8 +1,39 @@
 'use client';
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from 'react';
+import { TAB_TITLES } from '@/lib/data';
 
 const KEY = 'kpr-lang';
 const LangCtx = createContext(null);
+
+// Tab title in the chosen language. Next.js writes <title> from metadata (always Indonesian) on load
+// and on every page change, after the page's own effects have run, so setting document.title once
+// gets overwritten. Instead, watch <title> and swap it to its pair in the chosen language whenever it changes.
+const TITLE_IN = { en: new Map(), id: new Map() };
+for (const t of TAB_TITLES) {
+  TITLE_IN.en.set(t.id, t.en);
+  TITLE_IN.id.set(t.en, t.id);
+}
+
+function setTitleText(text) {
+  const el = document.querySelector('title');
+  // Change React's own text node instead of replacing it, so Next's later title updates still land on it (and get swapped again).
+  if (el && el.childNodes.length === 1 && el.firstChild.nodeType === Node.TEXT_NODE) el.firstChild.data = text;
+  else document.title = text;
+}
+
+function useTitleInLang(lang) {
+  useLayoutEffect(() => {
+    const fix = () => {
+      const now = document.title;
+      const want = TITLE_IN[lang].get(now);
+      if (want && want !== now) setTitleText(want);
+    };
+    fix();
+    const mo = new MutationObserver(fix);
+    mo.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => mo.disconnect();
+  }, [lang]);
+}
 
 function readPreferred() {
   const root = document.documentElement;
@@ -17,6 +48,7 @@ function readPreferred() {
 
 export function LangProvider({ children }) {
   const [lang, setLangState] = useState('id');
+  useTitleInLang(lang);
 
   useLayoutEffect(() => {
     const l = readPreferred();
@@ -52,9 +84,4 @@ export function useLang() {
 export function T({ id, en }) {
   const { lang } = useLang();
   return <>{lang === 'en' ? en : id}</>;
-}
-
-export function useDocTitle(id, en) {
-  const { lang } = useLang();
-  useLayoutEffect(() => { document.title = lang === 'en' ? en : id; }, [lang, id, en]);
 }

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { T } from '@/components/lang';
+import { NOT_FOUND_TAB } from '@/lib/data';
 
-export const metadata = { title: 'Halaman tidak ditemukan · Kopi Padu Rasa' };
+export const metadata = { title: NOT_FOUND_TAB.id };
 
 export default function NotFound() {
   return (
